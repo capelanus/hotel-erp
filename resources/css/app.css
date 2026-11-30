@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --sage:       #6F7D5C;
+        --sage-dark:  #556248;
+        --cream:      #F5EFE6;
+        --brass:      #B8935A;
+        --brass-light:#D4AA6E;
+        --espresso:   #1E1407;
+        --mocha:      #4A3728;
+        --dust:       #9B8C7A;
+        --sand:       #DDD0C0;
+        --parchment:  #FDFAF5;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background-color: var(--cream);
+        color: var(--espresso);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+/* ── Sidebar nav — fuera de @layer para máxima prioridad ── */
+#sidebar-inner a,
+#sidebar-inner a:link,
+#sidebar-inner a:visited,
+#sidebar-inner a:hover,
+#sidebar-inner a:active,
+#sidebar-inner a:focus,
+#sidebar-inner button {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.625rem !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: rgba(255,255,255,0.72) !important;
+    text-decoration: none !important;
+    transition: background 0.15s, color 0.15s !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+}
+#sidebar-inner a:hover,
+#sidebar-inner button:hover {
+    background: rgba(255,255,255,0.10) !important;
+    color: rgba(255,255,255,0.95) !important;
+}
+#sidebar-inner a.active,
+#sidebar-inner button.active {
+    background: rgba(255,255,255,0.14) !important;
+    color: #fff !important;
+    border-left: 2px solid #D4AA6E !important;
+    padding-left: calc(0.75rem - 2px) !important;
+    border-radius: 0 0.5rem 0.5rem 0 !important;
+}
+.nav-section-label {
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: rgba(255,255,255,0.32) !important;
+    padding: 0 0.75rem !important;
+    margin-top: 1.25rem !important;
+    margin-bottom: 0.25rem !important;
+    display: block !important;
+}
+
+@layer components {
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: rgba(255,255,255,0.72);
+        text-decoration: none;
+        transition: background 0.15s, color 0.15s;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .nav-item:hover {
+        background: rgba(255,255,255,0.10);
+        color: rgba(255,255,255,0.95);
+        text-decoration: none;
+    }
+    .nav-item.active {
+        background: rgba(255,255,255,0.14);
+        color: #fff;
+        text-decoration: none;
+        border-left: 2px solid #D4AA6E;
+        padding-left: calc(0.75rem - 2px);
+        border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .nav-section-label {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.32);
+        padding: 0 0.75rem;
+        margin-top: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .g-input {
+        @apply w-full rounded-lg border text-sm px-3 py-2.5 transition-all duration-150;
+        border-color: var(--sand);
+        background-color: var(--parchment);
+        color: var(--espresso);
+    }
+    .g-input:focus {
+        outline: none;
+        border-color: var(--sage);
+        box-shadow: 0 0 0 3px rgba(111,125,92,0.12);
+    }
+
+    .g-card {
+        border-radius: 0.75rem;
+        background-color: var(--parchment);
+        border: 1px solid var(--sand);
+        box-shadow: 0 1px 3px rgba(30,20,7,0.06);
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150;
+        background: var(--sage);
+    }
+    .btn-primary:hover { background: var(--sage-dark); }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-150;
+        color: var(--dust);
+        border: 1.5px solid var(--sand);
+        background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--sage); background: rgba(111,125,92,0.04); }
+
+    .flash-success { border-radius:0.5rem; padding:0.75rem 1rem; font-size:0.85rem; font-weight:500; margin-bottom:1rem; background:#d6f0e2; color:#1e5c38; border:1px solid #b0ddc4; }
+    .flash-error   { border-radius:0.5rem; padding:0.75rem 1rem; font-size:0.85rem; font-weight:500; margin-bottom:1rem; background:#fce4ec; color:#8c2240; border:1px solid #f0b3c7; }
+    .flash-info    { border-radius:0.5rem; padding:0.75rem 1rem; font-size:0.85rem; font-weight:500; margin-bottom:1rem; background:#d4e6f7; color:#1a3d6e; border:1px solid #a8cff0; }
+
+    .type-badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .badge-walkin     { background:#d6f0e2; color:#1e5c38; }
+    .badge-booking    { background:#d4e6f7; color:#1a3d6e; }
+    .badge-taxi       { background:#fce4ec; color:#8c2240; }
+    .badge-horas      { background:#fef4cc; color:#7a5800; }
+    .badge-cambio-hab { background:#EDE3D4; color:#4A3728; }
+
+    .g-table { @apply w-full text-sm; }
+    .g-table thead tr { border-bottom: 1.5px solid var(--sand); }
+    .g-table thead th { @apply py-3 px-4 text-left; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--dust); }
+    .g-table tbody tr { border-bottom: 1px solid #EDE3D4; }
+    .g-table tbody tr:last-child { border-bottom: none; }
+    .g-table tbody tr:hover { background: rgba(111,125,92,0.04); }
+    .g-table tbody td { @apply py-3 px-4; color: var(--mocha); }
+}
